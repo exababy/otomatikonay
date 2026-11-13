@@ -1,0 +1,15 @@
+{
+  "name": "trigger-event-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trigger Event AI - Chrome extension automating order status changes on Turkish food delivery platforms",
+  "scripts": {
+    "build:vendor": "cp node_modules/ably/build/ably.min.js vendor/ably.min.js && esbuild scripts/anthropic-entry.js --bundle --format=iife --platform=browser --minify --legal-comments=none --outfile=vendor/anthropic.js",
+    "test": "node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.8.0",
+    "ably": "2.30.0",
+    "esbuild": "^0.25.0"
+  }
+}

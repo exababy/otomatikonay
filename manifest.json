@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Trigger Event AI",
+  "short_name": "TriggerEventAI",
+  "version": "1.0.0",
+  "description": "Automates order status changes on Turkish food delivery platforms",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Trigger Event AI",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage", "alarms", "scripting", "tabs"],
+  "host_permissions": [
+    "https://*.yemeksepeti.com/*",
+    "https://*.getir.com/*",
+    "https://*.trendyol.com/*",
+    "https://*.tgoyemek.com/*",
+    "https://*.migros.com.tr/*",
+    "https://*.migrosyemek.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.yemeksepeti.com/*",
+        "https://*.getir.com/*",
+        "https://*.trendyol.com/*",
+        "https://*.tgoyemek.com/*",
+        "https://*.migros.com.tr/*",
+        "https://*.migrosyemek.com/*"
+      ],
+      "js": ["src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trigger Event AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="28" height="28" />
+      <div class="title">
+        <strong>Trigger Event AI</strong>
+        <span id="restaurant" class="muted"></span>
+      </div>
+      <span id="status" class="pill idle"><i></i><span id="statusText">—</span></span>
+    </header>
+
+    <p id="error" class="banner error" hidden></p>
+
+    <!-- Kurulum -->
+    <section id="setup" hidden>
+      <h2>Kurulum</h2>
+      <form id="activateForm">
+        <label for="code">Restoran aktivasyon kodu</label>
+        <input id="code" type="text" autocomplete="off" spellcheck="false" required />
+        <label for="backendUrl">Backend adresi</label>
+        <input id="backendUrl" type="url" placeholder="https://api.ornek.com" spellcheck="false" />
+        <button id="activateBtn" class="primary" type="submit">Etkinleştir</button>
+      </form>
+    </section>
+
+    <!-- Ana ekran -->
+    <section id="main" hidden>
+      <div class="row">
+        <span id="connDetail" class="muted grow"></span>
+        <button id="reconnectBtn" type="button">Yeniden bağlan</button>
+      </div>
+
+      <h2>Platformlar</h2>
+      <ul id="platforms" class="list"></ul>
+
+      <details id="settingsBox">
+        <summary>Ayarlar</summary>
+        <label class="check"><input id="aiEnabled" type="checkbox" /> Buton bulunamazsa Claude AI kullan</label>
+        <label class="check"><input id="aiDetect" type="checkbox" /> Sipariş bulunamazsa Claude AI ile tespit et</label>
+        <label class="check"><input id="autoOpenTabs" type="checkbox" /> Tetik gelince kapalı paneli otomatik aç</label>
+        <label for="anthropicKey">Claude API anahtarı <span id="keyState" class="muted"></span></label>
+        <input id="anthropicKey" type="password" autocomplete="off" placeholder="sk-ant-…" />
+        <label for="aiBaseUrl">Claude API adresi (opsiyonel, kendi proxy'niz)</label>
+        <input id="aiBaseUrl" type="url" placeholder="https://api.anthropic.com" spellcheck="false" />
+        <div class="row">
+          <button id="saveBtn" class="primary" type="button">Kaydet</button>
+          <button id="shotBtn" type="button" hidden>Ekran görüntüsü izni ver</button>
+          <span id="saved" class="muted" hidden>Kaydedildi</span>
+        </div>
+        <p id="shotNote" class="muted small" hidden>
+          AI Vision'ın ekran görüntüsü alabilmesi için tüm sitelere erişim izni gerekir. İzin verilmezse AI yalnızca sayfa HTML'i ile çalışır.
+        </p>
+        <button id="logoutBtn" class="danger" type="button">Oturumu kapat</button>
+      </details>
+
+      <h2>Son olaylar</h2>
+      <ul id="log" class="list log"></ul>
+    </section>
+
+    <footer class="muted small">v<span id="version"></span></footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
