@@ -6,12 +6,19 @@ Türk yemek sipariş platformlarında (Yemeksepeti, Getir, Trendyol Yemek, Migro
 - **Platform → Backend:** Panel sayfası `MutationObserver` ile izlenir; yeni görünen siparişler backend'e gönderilir (her sipariş bir kez).
 - **AI yedeği:** Seçiciler ve metin eşleştirme butonu bulamazsa ekran görüntüsü + sadeleştirilmiş sayfa HTML'i Claude'a gönderilir ve tıklanacak öğe ondan alınır. İsteğe bağlı olarak sipariş tespiti için de kullanılabilir.
 
+## Gereksinimler
+
+- Chrome 116 veya üzeri (ya da Manifest V3 destekleyen Chromium tabanlı bir tarayıcı)
+- Eklentinin sözleşmesini uygulayan bir backend (aşağıda) ve tetikler için bir Ably hesabı
+- AI yedeği için Claude API anahtarı (isteğe bağlı)
+- Node.js yalnızca vendor dosyalarını yeniden üretmek ve testi çalıştırmak için gerekir; eklentinin kendisi derleme gerektirmez
+
 ## Kurulum
 
 1. `chrome://extensions` → **Geliştirici modu** → **Paketlenmemiş öğe yükle** → bu klasörü seçin.
 2. Eklenti simgesine tıklayın, **restoran aktivasyon kodunu** ve **backend adresini** girin, **Etkinleştir**'e basın.
    (Backend adresini herkes için sabitlemek isterseniz `src/bg/config.js` → `DEFAULT_BACKEND_URL`.)
-3. Platform panellerini sekmelerde açık tutun. AI için **Ayarlar**'dan Claude API anahtarını girin; AI Vision'ın ekran görüntüsü alabilmesi için **Ekran görüntüsü izni ver**'e basın (verilmezse AI yalnızca HTML ile çalışır).
+3. Platform panellerini sekmelerde açık tutun (**Ayarlar**'daki *Tetik gelince kapalı paneli otomatik aç* seçeneği, platform tanımında `panelUrl` varsa kapalı paneli kendisi açar). AI için **Ayarlar**'dan Claude API anahtarını girin; AI Vision'ın ekran görüntüsü alabilmesi için **Ekran görüntüsü izni ver**'e basın (verilmezse AI yalnızca HTML ile çalışır).
 
 Vendor dosyaları (`vendor/ably.min.js`, `vendor/anthropic.js`) depoda hazırdır; yeniden üretmek için `npm install && npm run build:vendor`.
 
@@ -31,7 +38,7 @@ Backend eklenti kaynağına (`chrome-extension://…`) CORS izni vermiyorsa soru
 
 ### Tetikler (Ably)
 
-Kanal: backend'in döndürdüğü `channel`, yoksa `restaurant:<restaurantId>`. Olay adı `trigger` (ya da `order-action`):
+Kanal: backend'in döndürdüğü `channel`, yoksa `restaurant:<restaurantId>`. Olay adı `trigger` (ya da `order-action` / `order.action`):
 
 ```json
 {
@@ -85,7 +92,7 @@ Manifest'te olmayan adresler için popup'ta **İzin ver** butonu çıkar. Her al
 npm test
 ```
 
-Sahte backend, sahte panel ve sahte Claude API ile eklentiyi gerçek Chromium'da yükler (Playwright gerekir): etkinleştirme, sipariş tespiti, tekilleştirme, kabul/ret akışları, onay penceresi, AI yedeği ve popup.
+Sahte backend, sahte panel ve sahte Claude API ile eklentiyi gerçek Chromium'da yükler: etkinleştirme, sipariş tespiti, tekilleştirme, kabul/ret akışları, onay penceresi, AI yedeği ve popup. Playwright ve Chromium gerekir; Playwright `package.json` içinde tanımlı değildir, ayrıca kurulmalıdır.
 
 ## Yapı
 
@@ -97,5 +104,9 @@ src/shared/platforms.js  platform tanımları ve varsayılan buton metinleri
 src/content/content.js   sipariş tespiti ve aksiyon yürütme
 popup/                   durum, kurulum, ayarlar, olay günlüğü
 vendor/                  Ably ve Anthropic SDK paketleri
+icons/                   eklenti simgeleri (scripts/make-icons.mjs ile üretilir)
+scripts/                 vendor paketi giriş dosyası ve simge üretici
 test/smoke.mjs           uçtan uca test
 ```
+
+Sabitler (uç noktalar, kanal öneki, tetik yaş sınırı, kullanılan Claude modeli, AI adım sınırı) `src/bg/config.js` içindedir.
